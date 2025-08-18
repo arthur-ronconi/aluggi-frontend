@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import { Roboto } from "next/font/google";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import Footer from "../components/Footer";
+import ConfigureAmplifyClientSide from "../amplify-cognito-config";
 
 export const metadata: Metadata = {
   title: "Aluggi",
@@ -22,6 +23,7 @@ export default function AuthLayout({
   return (
     <html lang="pt-BR" className={roboto.className}>
       <body className="antialiased flex flex-col ">
+        <ConfigureAmplifyClientSide />
         <main className="flex-1 relative">
           <div className="absolute inset-0 bg-gradient-to-br from-indigo-700 to-indigo-300 flex items-center justify-center">
             {children}

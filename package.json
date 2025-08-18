@@ -11,8 +11,10 @@
   },
   "dependencies": {
     "@aws-amplify/adapter-nextjs": "^1.6.8",
+    "@next/env": "^15.4.6",
     "@vercel/speed-insights": "^1.2.0",
     "aws-amplify": "^6.15.5",
+    "clsx": "^2.1.1",
     "material-symbols": "^0.34.1",
     "next": "15.4.6",
     "react": "19.1.0",

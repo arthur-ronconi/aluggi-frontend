@@ -3,54 +3,35 @@
 import Button from "@/app/components/ui/Button";
 import Icon from "@/app/components/ui/Icon";
 import Input from "@/app/components/ui/Input";
-import PasswordRequirements from "@/app/(auth)/register/PasswordRequirements";
 import Link from "next/link";
-import { FormEvent, useState } from "react";
+import { useActionState } from "react";
+import { handleSignUp } from "@/app/lib/cognitoActions";
 
 export default function RegisterForm() {
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-  const [confirmedPassword, setConfirmedPassword] = useState("");
-  const [passwordIsValid, setPasswordIsValid] = useState(false);
+  const [state, formAction, isPending] = useActionState(
+    handleSignUp,
+    undefined
+  );
 
-  function handleSubmit(e: FormEvent<HTMLFormElement>) {
-    e.preventDefault();
-    console.log({ email, password, confirmedPassword });
-  }
   return (
-    <form onSubmit={handleSubmit} className="w-full flex flex-col gap-4">
-      <Input
-        label="Email"
-        name="new-email"
-        value={email}
-        onChange={(e) => setEmail(e.target.value)}
-        type="email"
-        autocomplete="otp"
-      />
+    <form action={formAction} className="w-full flex flex-col gap-4">
+      <Input label="Nome completo" name="name" autocomplete="name" />
+      <Input label="Email" name="email" type="email" autocomplete="email" />
       <Input
         label="Senha"
-        name="new-password"
-        value={password}
-        onChange={(e) => setPassword(e.target.value)}
+        name="password"
         type="password"
-        autocomplete="otp"
+        autocomplete="new_password"
       />
       <Input
         label="Confirmar senha"
-        name="confirm-new-password"
-        value={confirmedPassword}
-        onChange={(e) => setConfirmedPassword(e.target.value)}
+        name="confirm-password"
         type="password"
-        autocomplete="otp"
-      />
-      <PasswordRequirements
-        password={password}
-        confirmedPassword={confirmedPassword}
-        onChange={(value) => setPasswordIsValid(value)}
+        autocomplete="confirm_password"
       />
       <Button
-        disabled={!passwordIsValid}
-        customClassName="bg-gradient-to-r from-indigo-600 to-indigo-400 h-10 rounded text-indigo-50 flex items-center justify-center gap-2 !text-base group"
+        disabled={isPending}
+        className="bg-gradient-to-r from-indigo-600 to-indigo-400 h-10 rounded text-indigo-50 flex items-center justify-center gap-2 !text-base group"
       >
         <span>Continuar</span>
         <div className="flex items-center justify-center group-hover:translate-x-2 transition">

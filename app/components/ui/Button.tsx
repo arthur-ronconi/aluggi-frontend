@@ -1,34 +1,13 @@
-import { HTMLAttributes, MouseEvent, ReactNode } from "react";
+import clsx from "clsx";
+import { ButtonHTMLAttributes, ReactNode } from "react";
 
-interface ButtonProps {
+interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   children: ReactNode;
-  type?: "primary" | "secondary" | "ghost";
-  customClassName?: HTMLAttributes<HTMLButtonElement>["className"];
-  disabled?: boolean;
-  onClick?: (event: MouseEvent<HTMLButtonElement>) => void;
 }
 
-export const baseButtonStyles = "py-2 px-4";
-
-const styles = {
-  primary: `${baseButtonStyles} bg-indigo-500 text-indigo-50 rounded disabled:bg-gray-500`,
-  secondary: `${baseButtonStyles}`,
-  ghost: `${baseButtonStyles} ring-2 rounded ring-inset`,
-};
-
-export default function Button({
-  children,
-  type = "primary",
-  disabled = false,
-  customClassName,
-  onClick,
-}: ButtonProps) {
+export default function Button({ children, className, ...rest }: ButtonProps) {
   return (
-    <button
-      className={customClassName ? customClassName : styles[type]}
-      disabled={disabled}
-      onClick={onClick}
-    >
+    <button {...rest} className={clsx("py-2 px-4", className)}>
       {children}
     </button>
   );

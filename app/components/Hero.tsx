@@ -35,7 +35,7 @@ export default function Hero() {
           administre contratos, receba pagamentos e muito mais em um só lugar.
         </p>
         <div>
-          <Button customClassName=" px-8 py-4 bg-gradient-to-r from-indigo-600 to-indigo-400 text-indigo-50 rounded group">
+          <Button className=" px-8 py-4 bg-gradient-to-r from-indigo-600 to-indigo-400 text-indigo-50 rounded group">
             <Link
               href="/register"
               className="flex items-center justify-center gap-2"

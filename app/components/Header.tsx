@@ -1,6 +1,7 @@
 import Link from "next/link";
-import Button, { baseButtonStyles } from "./ui/Button";
+import Button from "./ui/Button";
 import LogoButton from "./ui/LogoButton";
+import SignOutButton from "./ui/SignOutButton";
 
 export default function Header() {
   return (
@@ -8,14 +9,15 @@ export default function Header() {
       <div className="container mx-auto flex items-center justify-between">
         <LogoButton />
         <div className="flex items-center gap-2">
-          <Button type="secondary">
+          <Button>
             <Link href="/login">Entrar</Link>
           </Button>
           <Button
-            customClassName={`${baseButtonStyles} rounded bg-gradient-to-r from-indigo-600 to-indigo-400 text-indigo-50 `}
+            className={` rounded bg-gradient-to-r from-indigo-600 to-indigo-400 text-indigo-50 `}
           >
             <Link href="/register">Começar grátis</Link>
           </Button>
+          <SignOutButton />
         </div>
       </div>
     </header>
