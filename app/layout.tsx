@@ -3,6 +3,7 @@ import { Roboto } from "next/font/google";
 import "./globals.css";
 import Navbar from "./components/Navbar";
 import { SpeedInsights } from "@vercel/speed-insights/next";
+import Footer from "./components/Footer";
 
 export const metadata: Metadata = {
   title: "Create Next App",
@@ -20,9 +21,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="pt-BR" className={roboto.className}>
-      <body className={`antialiased`}>
+      <body className="antialiased flex flex-col min-h-screen">
         <Navbar />
-        {children}
+        <main className="flex-1">{children}</main>
+        <Footer />
         <SpeedInsights />
       </body>
     </html>

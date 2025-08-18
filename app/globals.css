@@ -2,7 +2,7 @@
 @import "tailwindcss";
 
 body {
-  @apply bg-indigo-50 text-indigo-950;
+  @apply bg-indigo-50 text-indigo-950 min-h-screen;
 }
 
 button {
