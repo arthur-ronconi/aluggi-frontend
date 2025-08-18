@@ -1,9 +1,16 @@
-import PlaceholderPage from "@/app/components/PlaceholderPage";
-
-export const metadata = {
-  title: "Registrar",
-};
+import LogoButton from "@/app/components/ui/LogoButton";
+import RegisterForm from "./RegisterForm";
 
 export default function Register() {
-  return <PlaceholderPage title={metadata.title} />;
+  return (
+    <div className="w-full flex flex-col items-center gap-4">
+      <LogoButton mode="light" />
+      <div className="flex flex-col gap-2 items-center bg-indigo-50 p-8 rounded divide-y-2 divide-indigo-500 w-1/4">
+        <div className="pb-2">
+          <p className="text-xl font-bold text-indigo-500">Cadastrar</p>
+        </div>
+        <RegisterForm />
+      </div>
+    </div>
+  );
 }

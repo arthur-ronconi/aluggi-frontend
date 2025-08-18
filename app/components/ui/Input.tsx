@@ -1,6 +1,6 @@
 "use client";
 
-import { ChangeEvent, useMemo, useState } from "react";
+import { ChangeEvent, KeyboardEvent, useMemo, useState } from "react";
 import Icon from "./Icon";
 
 interface InputProps {
@@ -31,6 +31,13 @@ export default function Input({
     }
   }, [passwordIsVisible]);
 
+  const onKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
+    if (e.key === " ") {
+      e.preventDefault();
+      console.log("key down event prevented");
+    }
+  };
+
   return (
     <div className="flex flex-col ">
       <label htmlFor={name}>{label}</label>
@@ -40,6 +47,7 @@ export default function Input({
           name={name}
           id={name}
           value={value}
+          onKeyDown={onKeyDown}
           onChange={onChange}
           className="h-10 bg-indigo-200 rounded px-2 focus:outline-2 focus:outline-indigo-500 focus:outline-offset-2 w-full autofill:bg-indigo-200"
           autoComplete={autocomplete}

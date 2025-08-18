@@ -5,5 +5,5 @@ body {
 }
 
 button {
-  @apply transition hover:brightness-110 active:brightness-90 font-semibold  cursor-pointer disabled:pointer-events-none disabled:transition-none;
+  @apply transition hover:brightness-110 active:brightness-90 font-semibold  cursor-pointer disabled:pointer-events-none disabled:transition-none disabled:opacity-30;
 }
