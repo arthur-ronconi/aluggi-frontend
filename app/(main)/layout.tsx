@@ -5,6 +5,7 @@ import { Roboto } from "next/font/google";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import Footer from "../components/Footer";
 import Header from "../components/Header";
+import ConfigureAmplifyClientSide from "../amplify-cognito-config";
 
 export const metadata: Metadata = {
   title: "Aluggi",
@@ -23,6 +24,7 @@ export default function RootLayout({
   return (
     <html lang="pt-BR" className={roboto.className}>
       <body className="antialiased flex flex-col">
+        <ConfigureAmplifyClientSide />
         <Header />
         <main className="flex-1 relative">{children}</main>
         <Footer />

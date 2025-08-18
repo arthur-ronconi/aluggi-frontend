@@ -9,7 +9,9 @@
     "lint": "next lint"
   },
   "dependencies": {
+    "@aws-amplify/adapter-nextjs": "^1.6.8",
     "@vercel/speed-insights": "^1.2.0",
+    "aws-amplify": "^6.15.5",
     "material-symbols": "^0.34.1",
     "next": "15.4.6",
     "react": "19.1.0",
