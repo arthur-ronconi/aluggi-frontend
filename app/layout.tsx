@@ -4,6 +4,7 @@ import "./globals.css";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
+import Head from "next/head";
 
 export const metadata: Metadata = {
   title: "Aluggi",
