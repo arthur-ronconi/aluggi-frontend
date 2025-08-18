@@ -16,7 +16,7 @@ export default function Hero() {
         sizes="100vw"
         style={{ objectFit: "cover" }}
       />
-      <span className="absolute top-0 left-0 w-[80%] h-full bg-gradient-to-r from-indigo-50 to-transparent"></span>
+      <span className="absolute top-0 left-0 w-full h-full bg-gradient-to-r from-indigo-50 to-transparent"></span>
       <div className="relative container mx-auto h-full flex flex-col justify-center gap-8">
         <div className="flex items-center justify-center w-min rounded-full py-2 px-4 text-sm font-semibold gap-2 bg-indigo-500 text-indigo-100">
           <Icon name="trophy" />

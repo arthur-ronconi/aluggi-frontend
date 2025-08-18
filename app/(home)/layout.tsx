@@ -1,9 +1,10 @@
-import "./globals.css";
+import "../globals.css";
+import "material-symbols/rounded.css";
 import type { Metadata } from "next";
 import { Roboto } from "next/font/google";
 import { SpeedInsights } from "@vercel/speed-insights/next";
-import Header from "./components/Header";
-import Footer from "./components/Footer";
+import Header from "../components/Header";
+import Footer from "../components/Footer";
 
 export const metadata: Metadata = {
   title: "Aluggi",

@@ -1,8 +1,7 @@
 @import "tailwindcss";
-@import "material-symbols/rounded.css";
 
 body {
-  @apply bg-indigo-50 text-indigo-950 min-h-screen;
+  @apply bg-indigo-50 text-indigo-900 min-h-screen;
 }
 
 button {
