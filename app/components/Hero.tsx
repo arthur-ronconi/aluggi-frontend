@@ -2,6 +2,7 @@ import Image from "next/image";
 import heroImg from "../assets/hero.jpg";
 import Icon from "./ui/Icon";
 import Button from "./ui/Button";
+import Link from "next/link";
 
 export default function Hero() {
   return (
@@ -23,7 +24,7 @@ export default function Hero() {
             #1 Plataforma de Gestão de Imóveis
           </p>
         </div>
-        <h1 className="font-bold text-7xl text-indigo-950">
+        <h1 className="font-bold text-6xl text-indigo-950">
           Gerencie seus
           <br />
           <span className="text-indigo-500">aluguéis com </span> <br />
@@ -34,11 +35,16 @@ export default function Hero() {
           administre contratos, receba pagamentos e muito mais em um só lugar.
         </p>
         <div>
-          <Button customClassName="flex items-center justify-center gap-2 px-8 py-4 bg-gradient-to-r from-indigo-600 to-indigo-400 text-indigo-50 rounded group">
-            <span className="text-lg">Começar grátis</span>
-            <div className="flex items-center justify-center group-hover:translate-x-2 transition">
-              <Icon name="arrow_forward" />
-            </div>
+          <Button customClassName=" px-8 py-4 bg-gradient-to-r from-indigo-600 to-indigo-400 text-indigo-50 rounded group">
+            <Link
+              href="/register"
+              className="flex items-center justify-center gap-2"
+            >
+              <span className="text-lg">Começar grátis</span>
+              <div className="flex items-center justify-center group-hover:translate-x-2 transition">
+                <Icon name="arrow_forward" />
+              </div>
+            </Link>
           </Button>
         </div>
       </div>

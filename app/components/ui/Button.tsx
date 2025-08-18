@@ -1,10 +1,11 @@
-import { HTMLAttributes, ReactElement, ReactNode, useMemo } from "react";
+import { HTMLAttributes, MouseEvent, ReactNode } from "react";
 
 interface ButtonProps {
   children: ReactNode;
   type?: "primary" | "secondary" | "ghost";
   customClassName?: HTMLAttributes<HTMLButtonElement>["className"];
   disabled?: boolean;
+  onClick?: (event: MouseEvent<HTMLButtonElement>) => void;
 }
 
 export const baseButtonStyles = "py-2 px-4";
@@ -20,11 +21,13 @@ export default function Button({
   type = "primary",
   disabled = false,
   customClassName,
+  onClick,
 }: ButtonProps) {
   return (
     <button
       className={customClassName ? customClassName : styles[type]}
       disabled={disabled}
+      onClick={onClick}
     >
       {children}
     </button>

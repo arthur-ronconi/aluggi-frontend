@@ -6,7 +6,7 @@ body {
 }
 
 button {
-  @apply transition hover:brightness-110 active:brightness-90 font-semibold text-sm cursor-pointer disabled:pointer-events-none disabled:transition-none;
+  @apply transition hover:brightness-110 active:brightness-90 font-semibold  cursor-pointer disabled:pointer-events-none disabled:transition-none;
 }
 
 .material-symbols-rounded {
